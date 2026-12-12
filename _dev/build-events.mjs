@@ -175,6 +175,7 @@ function header() {
       <a href="/events/" aria-current="page">Events</a>
       <a href="/archive/">Archive</a>
       <a href="/sudoku/">Sudoku</a>
+      <a href="/mandarin/">Mandarin</a>
     </nav>
   </div>
 </header>`;
