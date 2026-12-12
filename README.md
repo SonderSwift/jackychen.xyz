@@ -10,12 +10,14 @@ about/                About + work timeline
 archive/              "Earlier versions of me": films, old blog excerpts, the 2017 site
 archive/v1/           The first version of this site (2017–2021), preserved as it was
 sudoku/               Daily Sudoku
+mandarin/             Mandarin lesson cards; decks.json is GENERATED from _mandarin/decks/ by _dev/build-mandarin.py
+_mandarin/decks/      Anki decks (.apkg), one per week, plus the Cantonese-to-Mandarin bridge deck
 events/               GENERATED from _events/ by _dev/build-events.mjs; don't edit by hand
 _events/              One markdown file per event (+ README with every field)
 _worker/              Potluck API: Cloudflare Worker + D1 (not published by Pages)
 404.html
-assets/css/           site.css (design tokens + shared components), sudoku.css, archive.css, events.css
-assets/js/            site.js (shared), home.js, light.js (LED simulation), archive.js, event.js (potluck), events-index.js
+assets/css/           site.css (design tokens + shared components), sudoku.css, archive.css, events.css, mandarin.css
+assets/js/            site.js (shared), home.js, light.js (LED simulation), archive.js, event.js (potluck), events-index.js, mandarin.js
 assets/js/sudoku/     engine.mjs (puzzle generation, pure + tested), app.js (UI)
 assets/img/           Photos (resized to 480/960/1600 px) and the seal favicon
 _dev/                 build-events.mjs + events-lib.mjs; tests/ holds Node tests (folders starting with "_" are not published)
@@ -44,6 +46,21 @@ The sudoku engine is deterministic: `generateDaily(date, level)` seeds a PRNG fr
 - **Projects:** add an `<li>` to `.made-list` in `index.html`.
 - **Films:** copy a `.film` block; `data-video` is the YouTube id. Players load only on click.
 - **Archive entries:** copy an `<article class="entry" data-kind="writing|film|site">` in `archive/index.html`. Keep quoted text verbatim.
+
+## Mandarin lesson cards
+
+`/mandarin/` is a flashcard page (cards, list, browser read-aloud, pinyin/Cantonese toggles; progress in
+localStorage). The page never changes when a week is added, only its data:
+
+```sh
+pip install pypinyin                 # once; adds pinyin to example sentences
+cp ~/Downloads/week02-*.apkg _mandarin/decks/
+python3 _dev/build-mandarin.py       # writes mandarin/decks.json
+```
+
+Commit the `.apkg` and `decks.json` together. Each deck becomes a tab: the bridge deck first, then the rest in
+filename order (so name them `week02-...`, `week03-...`). Notes with a `Hanzi` field show as vocab cards
+(Hanzi, Pinyin, English, Cantonese, Example); notes with `Front`/`Back`/`Kind` show as bridge cards.
 
 ## Events and potlucks
 

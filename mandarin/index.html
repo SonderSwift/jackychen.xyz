@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandarin lesson cards · Jacky Chen</title>
+<meta name="description" content="My Mandarin flashcards, one deck a week: flip cards, hear each word read aloud, and see the Cantonese next to the Mandarin.">
+<meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/img/seal.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&amp;text=%E9%99%B3&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/mandarin.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the cards</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Jacky Chen, home">
+      <span class="seal" aria-hidden="true">陳</span>
+      <span class="brand-name">Jacky Chen</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/events/">Events</a>
+      <a href="/archive/">Archive</a>
+      <a href="/sudoku/">Sudoku</a>
+      <a href="/mandarin/" aria-current="page">Mandarin</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap m-page">
+  <div class="m-head">
+    <p class="eyebrow">Learning Mandarin · 学中文</p>
+    <h1 class="display">Lesson cards</h1>
+    <p class="lede">A new deck every week, from Cantonese to Mandarin. Flip, listen, say it out loud.</p>
+  </div>
+
+  <nav class="m-decks" aria-label="Decks" data-decks></nav>
+
+  <div class="m-bar">
+    <div class="m-seg" role="group" aria-label="View">
+      <button type="button" data-view="cards" aria-pressed="true">Cards</button>
+      <button type="button" data-view="list" aria-pressed="false">List</button>
+    </div>
+    <label class="m-tg" data-dir-wrap>Show
+      <select data-dir>
+        <option value="h">汉字 first</option>
+        <option value="e">English first</option>
+        <option value="a">Audio first</option>
+      </select>
+    </label>
+    <label class="m-tg" data-vocab-only><input type="checkbox" data-py checked> Pinyin</label>
+    <label class="m-tg" data-vocab-only><input type="checkbox" data-yue checked> Cantonese</label>
+    <label class="m-tg">Speed
+      <select data-rate>
+        <option value="0.6">Slow</option>
+        <option value="0.85" selected>Normal</option>
+        <option value="1">Fast</option>
+      </select>
+    </label>
+  </div>
+
+  <div data-stage aria-live="polite"><p class="m-note">Loading cards…</p></div>
+  <noscript><p class="m-note">The lesson cards need JavaScript.</p></noscript>
+
+  <details class="m-help">
+    <summary>Shortcuts</summary>
+    <ul>
+      <li><kbd>Space</kbd> flips · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>1</kbd> again · <kbd>2</kbd> got it · <kbd>P</kbd> plays the word</li>
+    </ul>
+  </details>
+  <p class="m-note" data-voice-note></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="made"><span class="seal seal--sm" aria-hidden="true">陳</span>Progress is saved in this browser only.</span>
+    <nav class="links" aria-label="Elsewhere">
+      <a href="/">Home</a>
+      <a href="https://github.com/jackychen8">GitHub</a>
+      <a href="https://thetimeskip.substack.com">Substack</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="module" src="/assets/js/mandarin.js"></script>
+</body>
+</html>
